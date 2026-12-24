@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""srt_to_ass.py - Convert SRT subtitles to high-contrast ASS for 9:16 vertical short drama."""
+"""
+srt_to_ass.py —— SRT 字幕转 9:16 竖屏高对比度 ASS 字幕工具（纯 Python 标准库，零依赖）
+
+作用：
+  将普通 SRT 字幕批量转换为适配抖音/B站/小红书等竖屏短剧的精美 ASS 字幕，
+  支持片头金色标题淡入淡出、重点关键词高亮（暖金 / 朱砂红放大）、中文长句智能换行
+  （避免拆分双破折号「——」），方便直接用 FFmpeg 烧录成片或二次精修。
+
+用法示例：
+  python srt_to_ass.py --srt ep01.srt --ass ep01.ass --title "剧名 · 第1集" --gold "关键词" --red "钩子词"
+"""
 
 import argparse
 import re
