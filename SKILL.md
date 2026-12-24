@@ -62,9 +62,15 @@ python ./scripts/gen_script.py `
 在花任何画面额度前，必须逐项检查：
 - 跨集道具与时间线是否连贯（如烧毁/留存顺序）；
 - 生图提示词是否要求模型直接画可读汉字（有乱码风险，改为模糊墨痕 + 后期 ASS/花字）；
-- 若本集需要新脚本或数据清洗，先派给 [deepseek_worker.py](./scripts/deepseek_worker.py)：
+- 若需要让 DeepSeek 直接接收**原始多模态素材**（不经 Gemini 预先解读清洗），统一调用 [deepseek_worker.py](./scripts/deepseek_worker.py)：
+  - **原图直传**（默认自动切换视觉模型 `deepseek-flash`）：`--image <图1> --image <图2>`
+  - **视频纯机械抽帧直传**（FFmpeg 抽 PNG 原图给 `deepseek-flash`，可加 `--transcribe-video` 附带音轨逐字稿）：`--video <视频>`
+  - **音频纯机械转写直传**（需本地 `faster-whisper`，原话逐字稿直传）：`--audio <音频>`
+  - （注：当前 DeepSeek 标准 API 原生支持 `text` 与 `image`；待官方上线原生音频/视频流接口后直接替换对应分支即可。）
   ```powershell
   python ./scripts/deepseek_worker.py --mode code --task "<任务单>" --out "<输出路径>"
+  python ./scripts/deepseek_worker.py --mode text --image "<原图路径>" --task "<分析/改编任务>"
+  python ./scripts/deepseek_worker.py --mode text --video "<视频路径>" --fps 0.5 --max-frames 6 --task "<拆解任务>"
   ```
   收回后必须审查边界 Bug 并实测通过（参考 [srt_to_ass.py](./scripts/srt_to_ass.py) 的双破折号 `——` 修复案例）。
 

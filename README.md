@@ -10,7 +10,7 @@
 ## 目录说明
 - `SKILL.md`：Antigravity Skill 主运行手册
 - `scripts/`：
-  - `deepseek_worker.py`：通用 DeepSeek 总指挥派活器（`code / data / text`）
+  - `deepseek_worker.py`：通用 DeepSeek 总指挥派活器（`code / data / text`，支持 `--image` 原图直传 `deepseek-flash`、`--video` 机械抽帧、`--audio` 机械转写）
   - `gen_script.py`：短剧钩子剧本生成器
   - `build_episode.py`：配音 + SRT + 去角标 + 真视频/静态图混编
   - `srt_to_ass.py`：纯标准库 SRT → 竖屏高对比度 ASS 字幕转换器
