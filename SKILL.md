@@ -43,7 +43,7 @@ description: >-
 ## 标准执行步骤
 
 ### 1. 需求输入与剧本改编（DeepSeek，题材与画风灵活可配）
-将用户的一页文字稿、主题或故事交给 [gen_script.py](./scripts/gen_script.py)，**不写死任何题材或画风**，通过 `--series`、`--genre`、`--style` 自由切换（预设：`cinematic_live` 真人逼真电影风格、`ink_dark` 暗黑水墨厚涂国风、`cg_3d` 精致 3D CG、`anime` 国漫/二次元、`myth_dunhuang` / `神话风` 东方神话史诗矿彩风，详见 [神话风_拍摄手法与风格规范.md](./references/神话风_拍摄手法与风格规范.md)，或直接传自定义中文画风描述），强制按 **「0-3s 破认知开场 → 中段反转 → 情绪峰值 → 结尾断章钩子」** 输出 `epXX_script.json`：
+将用户的一页文字稿、主题或故事交给 [gen_script.py](./scripts/gen_script.py)，**不写死任何题材或画风**，通过 `--series`、`--genre`、`--style` 自由切换（预设：`cinematic_live` 真人逼真电影风格、`ink_dark` 暗黑水墨厚涂国风、`cg_3d` 精致 3D CG、`anime` 国漫/二次元、`myth_dunhuang` / `神话风`（见 [神话风_拍摄手法与风格规范.md](./references/神话风_拍摄手法与风格规范.md)）、`documentary_arc` / `纪实片`（见 [纪实片_锁弧匹配剪辑规范.md](./references/纪实片_锁弧匹配剪辑规范.md)），或直接传自定义中文画风描述），强制按 **「0-3s 破认知开场 → 中段反转 → 情绪峰值 → 结尾断章钩子」** 输出 `epXX_script.json`：
 
 ```powershell
 python ./scripts/gen_script.py `
